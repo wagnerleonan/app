@@ -1,5 +1,11 @@
 {
   "appId": "com.shemuel.webview",
   "appName": "Shemuel Webview",
-  "webDir": "build"
+  "webDir": "build",
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "cleartext": true
+  }
 }
