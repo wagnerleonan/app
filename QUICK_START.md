@@ -36,6 +36,19 @@ O script vai:
 
 ---
 
+## ⚠️ Nota Importante: Solução do Erro 419
+
+O app **NÃO USA IFRAME**. Ele usa **redirecionamento direto no WebView nativo** do Android, o que evita o erro 419 "Page Expired" que acontece com iframes devido à proteção CSRF do Laravel.
+
+**Como funciona:**
+- App abre → Mostra tela de loading → Redireciona para https://shemuel.online
+- No Android, isso carrega o site diretamente no WebView nativo
+- Cookies, sessões e login funcionam normalmente
+
+Para mais detalhes, veja: `/app/SOLUCAO_ERRO_419.md`
+
+---
+
 ### 2️⃣ Via Android Studio (Visual)
 
 ```bash
