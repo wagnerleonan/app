@@ -4,13 +4,15 @@ Aplicação Android que exibe o site https://shemuel.online em um webview nativo
 
 ## 📱 Sobre o Projeto
 
-Este é um aplicativo Android que funciona como um wrapper (webview) para o site Shemuel.AI. O app carrega o site completo dentro de uma WebView nativa do Android, proporcionando uma experiência de app mobile.
+Este é um aplicativo Android que funciona como um wrapper (webview) para o site Shemuel.AI. O app redireciona automaticamente para o site e carrega tudo no WebView nativo do Android, proporcionando uma experiência de app mobile sem restrições de iframe.
 
 ### Características:
-- ✅ Webview fullscreen do site https://shemuel.online
-- ✅ Fundo preto enquanto carrega
-- ✅ Suporte completo a HTTPS
+- ✅ WebView nativo do Android (sem iframe)
+- ✅ Redirecionamento automático para https://shemuel.online
+- ✅ Tela de loading enquanto carrega
+- ✅ Suporte completo a HTTPS e cookies
 - ✅ Navegação nativa do site mantida
+- ✅ Sem erro 419 ou restrições CSRF
 - ✅ Compatível com Android 5.0+
 
 ## 🛠️ Tecnologias Utilizadas
