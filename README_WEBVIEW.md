@@ -151,6 +151,7 @@ npx cap sync android
 - Verifique sua conexão com internet
 - Confirme que as permissões estão corretas no AndroidManifest.xml
 - Teste se o site abre no navegador do celular
+- Verifique se o redirecionamento no WebView.jsx está correto
 
 ### APK não instala no dispositivo
 - Habilite "Fontes Desconhecidas" nas configurações
