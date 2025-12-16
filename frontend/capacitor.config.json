@@ -3,9 +3,19 @@
   "appName": "Shemuel Webview",
   "webDir": "build",
   "android": {
-    "allowMixedContent": true
+    "allowMixedContent": true,
+    "allowNavigation": [
+      "https://shemuel.online",
+      "shemuel.online",
+      "*"
+    ]
   },
   "server": {
-    "cleartext": true
+    "cleartext": true,
+    "allowNavigation": [
+      "https://shemuel.online",
+      "shemuel.online",
+      "*"
+    ]
   }
 }
