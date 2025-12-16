@@ -118,12 +118,9 @@ O APK será gerado em: `android/app/build/outputs/apk/debug/app-debug.apk`
 ### Mudar o site carregado:
 Edite o arquivo `/app/frontend/src/components/WebView.jsx`:
 ```jsx
-<iframe
-  src="https://seu-site-aqui.com"  // Mude aqui
-  title="Seu Título"
-  className="webview-iframe"
-  allowFullScreen
-/>
+useEffect(() => {
+  window.location.href = 'https://seu-site.com';  // Mude aqui
+}, []);
 ```
 
 ### Mudar a cor de fundo:
