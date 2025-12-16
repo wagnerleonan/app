@@ -6,9 +6,12 @@ Seu projeto está **100% configurado** e pronto para gerar o APK Android!
 
 ```
 ✅ Aplicação React criada
-✅ Webview configurado (https://shemuel.online)
+✅ WebView nativo do Android configurado
+✅ Redirecionamento automático para https://shemuel.online
+✅ Solução do erro 419 implementada
 ✅ Capacitor instalado e configurado
 ✅ Projeto Android gerado
+✅ MainActivity customizada com configurações avançadas
 ✅ Permissões Android configuradas
 ✅ Build React concluído
 ✅ Scripts automatizados criados
