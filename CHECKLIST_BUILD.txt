@@ -1,0 +1,216 @@
+╔════════════════════════════════════════════════════════════════╗
+║          📱 CHECKLIST - BUILD APK ANDROID                      ║
+║              Shemuel Webview App                               ║
+╚════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────┐
+│ PREPARAÇÃO (Faça uma vez)                                       │
+└─────────────────────────────────────────────────────────────────┘
+
+[ ] 1. Android Studio instalado
+      ↳ https://developer.android.com/studio
+      ↳ Versão: 2023.1 ou superior
+
+[ ] 2. Android SDK instalado (via Android Studio)
+      ↳ SDK Manager → SDK Platforms → Android 13 (API 33)
+      ↳ SDK Manager → SDK Tools → Build-Tools, Platform-Tools
+
+[ ] 3. Node.js instalado
+      ↳ https://nodejs.org/
+      ↳ Versão: 18 ou superior
+      ↳ Testar: node --version
+
+[ ] 4. Yarn instalado
+      ↳ npm install -g yarn
+      ↳ Testar: yarn --version
+
+[ ] 5. Projeto copiado para máquina local
+      ↳ Pasta: ~/shemuel-webview ou C:\Projects\shemuel-webview
+
+┌─────────────────────────────────────────────────────────────────┐
+│ BUILD DO PROJETO (Toda vez que quiser gerar novo APK)          │
+└─────────────────────────────────────────────────────────────────┘
+
+[ ] 6. Navegar para pasta do projeto
+      ↳ cd ~/shemuel-webview/frontend
+      ↳ ou: cd C:\Projects\shemuel-webview\frontend
+
+[ ] 7. Instalar dependências (se primeira vez)
+      ↳ yarn install
+      ↳ Aguardar: 1-2 minutos
+
+[ ] 8. Build da aplicação React
+      ↳ yarn build
+      ↳ Aguardar: ~10 segundos
+      ↳ Verificar: pasta build/ foi criada
+
+[ ] 9. Sincronizar com Capacitor
+      ↳ npx cap sync android
+      ↳ Aguardar: ~5 segundos
+      ↳ Verificar: Mensagem "Sync finished"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ BUILD DO APK                                                    │
+└─────────────────────────────────────────────────────────────────┘
+
+OPÇÃO A - Via Android Studio (Recomendado):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[ ] 10. Abrir projeto no Android Studio
+       ↳ npx cap open android
+       ↳ Ou: Android Studio → Open → Selecionar pasta android/
+
+[ ] 11. Aguardar Gradle Sync (automático)
+       ↳ Barra inferior: "Gradle sync finished"
+       ↳ Tempo: 30-60 segundos (primeira vez)
+
+[ ] 12. Build APK via menu
+       ↳ Build → Build Bundle(s) / APK(s) → Build APK(s)
+       ↳ Aguardar: 1-3 minutos
+       ↳ Notificação: "APK(s) generated successfully"
+
+[ ] 13. Localizar APK
+       ↳ Clique "locate" na notificação
+       ↳ Ou: frontend/android/app/build/outputs/apk/debug/
+       ↳ Arquivo: app-debug.apk
+
+
+OPÇÃO B - Via Linha de Comando:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[ ] 10. Navegar para pasta android
+       ↳ cd android
+
+[ ] 11. Dar permissão (macOS/Linux, apenas primeira vez)
+       ↳ chmod +x gradlew
+
+[ ] 12. Build APK
+       ↳ ./gradlew assembleDebug        (macOS/Linux)
+       ↳ gradlew.bat assembleDebug      (Windows)
+       ↳ Aguardar: 1-3 minutos
+       ↳ Mensagem: "BUILD SUCCESSFUL"
+
+[ ] 13. Localizar APK
+       ↳ app/build/outputs/apk/debug/app-debug.apk
+
+┌─────────────────────────────────────────────────────────────────┐
+│ INSTALAR NO CELULAR                                             │
+└─────────────────────────────────────────────────────────────────┘
+
+OPÇÃO A - Via USB (Recomendado):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[ ] 14. Preparar celular
+       ↳ Configurações → Sobre → Tocar 7x em "Número da versão"
+       ↳ Voltar → Sistema → Opções desenvolvedor
+       ↳ Ativar "Depuração USB"
+
+[ ] 15. Conectar celular via USB
+       ↳ Autorizar "Depuração USB" no celular
+
+[ ] 16. Verificar conexão
+       ↳ adb devices
+       ↳ Deve mostrar seu dispositivo
+
+[ ] 17. Instalar APK
+       ↳ adb install app/build/outputs/apk/debug/app-debug.apk
+       ↳ Ou: adb install -r ... (para reinstalar)
+       ↳ Mensagem: "Success"
+
+
+OPÇÃO B - Via Arquivo (Transferência):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[ ] 14. Copiar APK para celular
+       ↳ Via USB/Bluetooth/Email/WhatsApp/Drive
+       ↳ Salvar em: Downloads/
+
+[ ] 15. No celular: Habilitar "Fontes desconhecidas"
+       ↳ Configurações → Segurança
+       ↳ "Instalar apps de fontes desconhecidas"
+       ↳ Ativar para Gerenciador de Arquivos
+
+[ ] 16. Abrir APK no celular
+       ↳ Gerenciador de Arquivos → Downloads
+       ↳ Tocar em app-debug.apk
+
+[ ] 17. Instalar
+       ↳ Tocar "Instalar"
+       ↳ Aguardar instalação
+       ↳ Tocar "Abrir"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ TESTAR APP                                                      │
+└─────────────────────────────────────────────────────────────────┘
+
+[ ] 18. Abrir app "Shemuel Webview"
+       ↳ Procurar na gaveta de apps
+
+[ ] 19. Verificar funcionamento
+       ↳ Tela de loading preta aparece?
+       ↳ Site https://shemuel.online carrega?
+       ↳ Sem erro 419?
+       ↳ Navegação funciona?
+       ↳ Botões funcionam?
+
+[ ] 20. Testar login (se aplicável)
+       ↳ Fazer login no site
+       ↳ Verificar se sessão mantém
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ✅ SUCESSO!                                                     │
+└─────────────────────────────────────────────────────────────────┘
+
+Parabéns! Seu app Android está funcionando!
+
+Próximos passos:
+→ Compartilhar APK com outras pessoas para testar
+→ Customizar ícone e nome do app
+→ Gerar versão Release assinada
+→ Publicar na Google Play Store
+
+╔════════════════════════════════════════════════════════════════╗
+║ 🆘 PROBLEMAS?                                                  ║
+╠════════════════════════════════════════════════════════════════╣
+║ 1. Gradle sync failed                                          ║
+║    → File → Invalidate Caches → Restart                        ║
+║                                                                 ║
+║ 2. Build failed                                                ║
+║    → ./gradlew clean                                           ║
+║    → ./gradlew assembleDebug --stacktrace                      ║
+║                                                                 ║
+║ 3. ADB não reconhece celular                                   ║
+║    → Reinstalar drivers USB do fabricante                      ║
+║    → adb kill-server && adb start-server                       ║
+║                                                                 ║
+║ 4. App não instala                                             ║
+║    → adb uninstall com.shemuel.webview                         ║
+║    → adb install -r app-debug.apk                              ║
+║                                                                 ║
+║ 5. App fica em tela preta                                      ║
+║    → Verificar conexão internet do celular                     ║
+║    → adb logcat | grep -i shemuel                              ║
+║                                                                 ║
+║ 📚 Documentação:                                               ║
+║    - GUIA_ANDROID_STUDIO.md (detalhado)                        ║
+║    - COMANDOS_RAPIDOS.md (comandos úteis)                      ║
+║    - IMPORTANTE_BUILD_APK.md (alternativas)                    ║
+╚════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════════════════════╗
+║ ⏱️  TEMPO TOTAL ESTIMADO                                       ║
+╠════════════════════════════════════════════════════════════════╣
+║ Primeira vez (com instalações):  ~30 minutos                  ║
+║ Primeira vez (já tem tudo):       ~15 minutos                 ║
+║ Próximas vezes:                   ~2-3 minutos                ║
+╚════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════════════════════╗
+║ 📊 TAMANHO APROXIMADO                                          ║
+╠════════════════════════════════════════════════════════════════╣
+║ APK Debug:   ~5-8 MB                                           ║
+║ APK Release: ~3-5 MB (otimizado)                               ║
+║ Instalado:   ~15-20 MB                                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+                       🎉 BOA SORTE! 🎉
