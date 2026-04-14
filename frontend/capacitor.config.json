@@ -1,21 +1,31 @@
 {
-  "appId": "com.shemuel.webview",
-  "appName": "Shemuel Webview",
+  "appId": "online.shemuel.app",
+  "appName": "Shemuel.AI",
   "webDir": "build",
   "android": {
-    "allowMixedContent": true,
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
     "allowNavigation": [
       "https://shemuel.online",
-      "shemuel.online",
-      "*"
+      "shemuel.online"
     ]
   },
   "server": {
-    "cleartext": true,
+    "cleartext": false,
     "allowNavigation": [
       "https://shemuel.online",
-      "shemuel.online",
-      "*"
+      "shemuel.online"
     ]
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": true,
+      "backgroundColor": "#000000",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    }
   }
 }
