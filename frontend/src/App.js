@@ -1,13 +1,13 @@
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import WebView from './components/WebView';
+import JobBoard from './components/JobBoard';
 
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<WebView />} />
+          <Route path="/" element={<JobBoard />} />
         </Routes>
       </BrowserRouter>
     </div>
